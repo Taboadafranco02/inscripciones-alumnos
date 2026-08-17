@@ -1,0 +1,5 @@
+AuthType Basic
+AuthName "Administracion de alumnos"
+AuthBasicProvider file
+AuthUserFile "C:/xampp/apache/conf/.htpasswd-inscripciones"
+Require valid-user

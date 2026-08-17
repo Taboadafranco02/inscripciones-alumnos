@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Administración de alumnos</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/alumnos.js" defer></script>
+</head>
+
+<body>
+    <main class="contenedor">
+        <header class="encabezado">
+            <div>
+                <p class="etiqueta">Administración</p>
+                <h1>Alumnos</h1>
+                <p>Alta, baja y modificación de alumnos inscriptos.</p>
+            </div>
+
+            <a href="../public/" class="enlace-publico">
+                Ir al formulario público
+            </a>
+        </header>
+
+        <section class="panel">
+            <h2 id="titulo-formulario">Nuevo alumno</h2>
+
+            <form id="form-alumno" novalidate>
+                <div class="grilla-formulario">
+                    <div class="campo">
+                        <label for="nombre">Nombre completo</label>
+                        <input
+                            id="nombre"
+                            name="nombre"
+                            type="text"
+                            maxlength="120"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="email">Email</label>
+                        <input
+                            id="email"
+                            name="email"
+                            type="email"
+                            maxlength="255"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="telefono">Teléfono</label>
+                        <input
+                            id="telefono"
+                            name="telefono"
+                            type="tel"
+                            maxlength="30"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="nacionalidad">Nacionalidad</label>
+                        <input
+                            id="nacionalidad"
+                            name="nacionalidad"
+                            type="text"
+                            maxlength="80"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="carrera">Carrera</label>
+                        <select
+                            id="carrera"
+                            name="carrera_id"
+                            required
+                            disabled
+                        >
+                            <option value="">Cargando carreras...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="acciones-formulario">
+                    <button id="boton-guardar" type="submit">
+                        Crear alumno
+                    </button>
+
+                    <button
+                        id="boton-cancelar"
+                        type="button"
+                        class="boton-secundario oculto"
+                    >
+                        Cancelar edición
+                    </button>
+                </div>
+            </form>
+
+            <div
+                id="mensaje"
+                class="mensaje"
+                role="alert"
+                aria-live="polite"
+            ></div>
+        </section>
+
+        <section class="panel">
+            <div class="titulo-listado">
+                <h2>Alumnos inscriptos</h2>
+                <button
+                    id="boton-recargar"
+                    type="button"
+                    class="boton-secundario"
+                >
+                    Actualizar
+                </button>
+            </div>
+
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Email</th>
+                            <th>Teléfono</th>
+                            <th>Nacionalidad</th>
+                            <th>Carrera</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabla-alumnos"></tbody>
+                </table>
+            </div>
+
+            <p id="sin-alumnos" class="sin-alumnos oculto">
+                No hay alumnos inscriptos.
+            </p>
+        </section>
+    </main>
+</body>
+</html>
